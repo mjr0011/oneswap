@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>
+   OneSwap-Trade, Swap all in One.
+  </title>
+  <meta charset="utf-8" data-n-head="1"/>
+  <meta content="A fully decentralized exchange protocol on smart contract, with permission-free token listing and automated market making." data-hid="description" data-n-head="1" name="description"/>
+  <link data-n-head="1" href="/favicon.ico" rel="icon" type="image/x-icon"/>
+  <link data-n-head="1" href="./styles/iconfont.css" rel="stylesheet"/>
+   <link rel="stylesheet" href="style.css">
+  
+ 
+<style id="oneswap-dropdown-fix">
+/* OneSwap-style desktop navbar dropdowns */
+.cet-header-menu {
+    position: relative !important;
+}
+
+.cet-header-menu .el-submenu {
+    position: relative !important;
+}
+
+.cet-header-menu .el-submenu__title {
+    cursor: pointer !important;
+}
+
+.cet-header-menu .popper-cet-menu {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 124px !important;
+    min-width: 124px !important;
+    height: auto !important;
+    padding: 16px 0 14px !important;
+    margin: 0 !important;
+    background: #202438 !important;
+    border: 0 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 12px 28px rgba(20, 23, 45, 0.16) !important;
+    overflow: hidden !important;
+    z-index: 9999 !important;
+}
+
+.cet-header-menu .popper-cet-menu > .el-menu--popup,
+.cet-header-menu .popper-cet-menu .el-menu {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.cet-header-menu .popper-cet-menu .dropdown-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    width: 100% !important;
+    padding: 0 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+.cet-header-menu .popper-cet-menu .dropdown-box > div {
+    width: 100% !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+.cet-header-menu .popper-cet-menu .dropdown-box a {
+    display: block !important;
+    width: 100% !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+.cet-header-menu .popper-cet-menu .dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 8px !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background-color .15s ease, color .15s ease !important;
+}
+
+.cet-header-menu .popper-cet-menu .dropdown-item:hover,
+.cet-header-menu .popper-cet-menu .dropdown-box > div:hover .dropdown-item {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+}
+
+/* Active item: matches the dark pill shown in the reference. */
+.cet-header-menu .popper-cet-menu .dropdown-item.is-current {
+    background: #111426 !important;
+    color: #fff !important;
+}
+
+/* Keep the menu above the page content. */
+.cet-header-menu .popper-cet-menu[style*="display: block"] {
+    display: block !important;
+}
+
+/* Do not let the original Element-style popup positioning override ours. */
+.cet-header-menu .popper-cet-menu .el-menu-item,
+.cet-header-menu .popper-cet-menu .el-submenu {
+    background: transparent !important;
+}
+
+/* Language/currency menu remains separate from the compact navbar menus. */
+.c-common-lang-rate-select {
+    position: relative !important;
+}
+
+.c-common-lang-rate-select .popper-lang-rate {
+    z-index: 10000 !important;
+}
+</style>
+
+
+<style id="oneswap-wallet-modal-style">
+/* ===== OneSwap Wallet Popup ===== */
+.oneswap-wallet-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.oneswap-wallet-modal.is-visible {
+  display: flex;
+}
+
+.oneswap-wallet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 14, 0.82);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+.oneswap-wallet-dialog {
+  position: relative;
+  z-index: 1;
+  width: 400px;
+  min-height: 346px;
+  box-sizing: border-box;
+  padding: 42px 32px 38px;
+  border-radius: 30px;
+  background: #f7f6ff;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+  color: #20212b;
+  animation: oneswapWalletIn .18s ease-out;
+}
+
+@keyframes oneswapWalletIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.oneswap-wallet-dialog h2 {
+  margin: 0 0 24px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: #30313b;
+}
+
+.oneswap-wallet-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #767887;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 42px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.oneswap-wallet-close:hover {
+  background: rgba(80, 75, 110, .08);
+  color: #30313b;
+}
+
+.oneswap-wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oneswap-wallet-option {
+  width: 100%;
+  height: 64px;
+  padding: 0 23px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #20212b;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 1px 0 rgba(30, 31, 50, .01);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.oneswap-wallet-option:hover {
+  transform: translateY(-1px);
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(35, 30, 70, .07);
+}
+
+.oneswap-wallet-option:active {
+  transform: translateY(0);
+}
+
+.oneswap-wallet-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #22232d;
+}
+
+.oneswap-wallet-icon {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* OneSwap ring logo */
+.oneswap-icon {
+  border-radius: 50%;
+  background: conic-gradient(from 220deg, #9d18e7, #ec2c8f, #7136ff, #a21de7);
+}
+
+.oneswap-icon::before {
+  content: "";
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.oneswap-icon span {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9c27e9;
+}
+
+/* Small CSS MetaMask fox approximation */
+.metamask-icon {
+  width: 31px;
+  height: 31px;
+}
+
+.metamask-icon::before,
+.metamask-icon::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  width: 14px;
+  height: 20px;
+  background: #e27625;
+  clip-path: polygon(50% 0, 100% 35%, 80% 100%, 50% 75%, 20% 100%, 0 35%);
+}
+
+.metamask-icon::before {
+  left: 1px;
+  transform: rotate(-7deg);
+}
+
+.metamask-icon::after {
+  right: 1px;
+  transform: scaleX(-1) rotate(-7deg);
+}
+
+.metamask-icon .mm-face {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  top: 11px;
+  width: 15px;
+  height: 10px;
+  background: #f6851b;
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 76% 100%, 50% 70%, 24% 100%);
+}
+
+.metamask-icon .mm-ear {
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  width: 7px;
+  height: 9px;
+  background: #d65d1f;
+}
+
+.metamask-icon .mm-ear-left {
+  left: 8px;
+  transform: skewY(20deg);
+}
+
+.metamask-icon .mm-ear-right {
+  right: 8px;
+  transform: skewY(-20deg);
+}
+
+/* WalletConnect blue mark */
+.walletconnect-icon {
+  color: #4b9cff;
+}
+
+.walletconnect-icon svg {
+  width: 34px;
+  height: 25px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .oneswap-wallet-dialog {
+    width: calc(100vw - 32px);
+    min-height: 0;
+    padding: 38px 24px 30px;
+    border-radius: 26px;
+  }
+
+  .oneswap-wallet-option {
+    height: 60px;
+    padding: 0 18px;
+  }
+}
+</style>
+
+
+<style id="oneswap-wallet-scroll-lock">
+body.oneswap-wallet-open {
+  overflow: hidden !important;
+}
+</style>
+
+</head>
+ <body>
+  <div id="__nuxt">
+   <!-- -->
+   <div id="__layout">
+    <div class="l-default">
+     <div class="c-beforeunload">
+     </div>
+     <div>
+      <div class="c-common-header w-full fixed top-0 left-0 z-50 shadow-blue-400 fixed-head">
+       <div class="c-data">
+       </div>
+       <div class="el-dialog__wrapper w-400 dialog-no-title w-500" style="display: none;">
+        <div aria-label="dialog" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+         <div class="el-dialog__header">
+          <span class="el-dialog__title">
+          </span>
+          <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+           <i class="el-dialog__close el-icon el-icon-close">
+           </i>
+          </button>
+         </div>
+         <!-- -->
+         <!-- -->
+        </div>
+       </div>
+       <header class="el-header" style="height: 60px;">
+        <div class="mx-auto flex-default content lg-content lg:px-8">
+         <div class="flex items-center">
+          <a aria-current="page" class="beta-logo nuxt-link-exact-active nuxt-link-active" href="./pages/cet.html">
+           <img class="logo-img" src="./images/logo-all-white.svg"/>
+          </a>
+          <div class="header-logo-cet">
+           <img class="w-20 h-20 rounded-full" src="./images/cet.svg"/>
+           <span class="text-12 ml-4 text-blue-10">
+            CET
+           </span>
+          </div>
+          <ul class="flex flex-1 justify-end items-center ml-30">
+           <li class="cet-header-menu">
+            <ul class="el-menu--horizontal el-menu" role="menubar">
+             <li aria-haspopup="true" class="el-submenu" role="menuitem" tabindex="0">
+              <div class="el-submenu__title" style="border-bottom-color: transparent;">
+               <a class="leading-none h-20 inline-block" href="./pages/swap.html">
+                <span class="menu-title">
+                 Exchange
+                 <!-- -->
+                </span>
+               </a>
+               <i class="el-submenu__icon-arrow el-icon-arrow-down">
+               </i>
+              </div>
+              <div class="el-menu--horizontal popper-cet-menu" style="display: none;">
+               <ul class="el-menu el-menu--popup el-menu--popup-bottom-start" role="menu">
+                <div class="dropdown-box">
+                 <div index="0-0">
+                  <a class="leading-none" href="https://www.oneswap.net/cet/swap">
+                   <div class="dropdown-item">
+                    Swap
+                   </div>
+                  </a>
+                 </div>
+                 <div index="0-1">
+                    <a class="leading-none" href="https://www.oneswap.net/cet/trade/0x8BF2FE9986CCEcd743CfA9bF4eA538F9bfA9F57c">
+                  <div class="dropdown-item cursor-pointer">
+                   Trade
+                  </div>
+                   </a>
+                 </div>
+                 <div index="0-2">
+                  <a class="leading-none" href="https://www.oneswap.net/cet/pool">
+                   <div class="dropdown-item">
+                    Pool
+                   </div>
+                  </a>
+                 </div>
+                </div>
+               </ul>
+              </div>
+             </li>
+            </ul>
+           </li>
+           <li class="cet-header-menu">
+            <ul class="el-menu--horizontal el-menu" role="menubar">
+             <li aria-haspopup="true" class="el-submenu" role="menuitem" tabindex="0">
+              <div class="el-submenu__title" style="border-bottom-color: transparent;">
+               <a class="leading-none h-20 inline-block" href="./pages/pump.html">
+                <span class="menu-title">
+                 Pump
+                 <img class="new-tag-pc" src="./images/new.svg"/>
+                </span>
+               </a>
+               <i class="el-submenu__icon-arrow el-icon-arrow-down">
+               </i>
+              </div>
+              <div class="el-menu--horizontal popper-cet-menu" style="display: none;">
+               <ul class="el-menu el-menu--popup el-menu--popup-bottom-start" role="menu">
+                <div class="dropdown-box">
+                 <div index="1-0">
+                  <a class="leading-none" href="https://www.oneswap.net/cet/pump">
+                   <div class="dropdown-item">
+                    Rank
+                   </div>
+                  </a>
+                 </div>
+                 <div index="1-1">
+                  <a class="leading-none" href="./pages/factory.html">
+                   <div class="dropdown-item">
+                    Factory
+                   </div>
+                  </a>
+                 </div>
+                 <div index="1-2">
+                  <a class="leading-none" href="./pages/my.html">
+                   <div class="dropdown-item">
+                    My Pump
+                   </div>
+                  </a>
+                 </div>
+                </div>
+               </ul>
+              </div>
+             </li>
+            </ul>
+           </li>
+           <li class="cet-header-menu">
+            <ul class="el-menu--horizontal el-menu" role="menubar">
+             <li aria-haspopup="true" class="el-submenu" role="menuitem" tabindex="0">
+              <div class="el-submenu__title" style="border-bottom-color: transparent;">
+               <a class="leading-none h-20 inline-block" href="./pages/nfts.html">
+                <span class="menu-title">
+                 NFT
+                 <!-- -->
+                </span>
+               </a>
+               <i class="el-submenu__icon-arrow el-icon-arrow-down">
+               </i>
+              </div>
+              <div class="el-menu--horizontal popper-cet-menu" style="display: none;">
+               <ul class="el-menu el-menu--popup el-menu--popup-bottom-start" role="menu">
+                <div class="dropdown-box">
+                 <div index="2-0">
+                  <a class="leading-none" href="./pages/nfts.html">
+                   <div class="dropdown-item">
+                    Overview
+                   </div>
+                  </a>
+                 </div>
+                 <div index="2-1">
+                  <a class="leading-none" href="./pages/collections.html">
+                   <div class="dropdown-item">
+                    Collections
+                   </div>
+                  </a>
+                 </div>
+                 <div index="2-2">
+                  <a class="leading-none" href="./pages/activity.html">
+                   <div class="dropdown-item">
+                    Activity
+                   </div>
+                  </a>
+                 </div>
+                </div>
+               </ul>
+              </div>
+             </li>
+            </ul>
+           </li>
+           <li class="cet-header-menu">
+            <ul class="el-menu--horizontal el-menu" role="menubar">
+             <li aria-haspopup="true" class="el-submenu" role="menuitem" tabindex="0">
+              <div class="el-submenu__title" style="border-bottom-color: transparent;">
+               <a class="leading-none h-20 inline-block" href="./pages/mining.html">
+                <span class="menu-title">
+                 Earn
+                 <!-- -->
+                </span>
+               </a>
+               <i class="el-submenu__icon-arrow el-icon-arrow-down">
+               </i>
+              </div>
+              <div class="el-menu--horizontal popper-cet-menu" style="display: none;">
+               <ul class="el-menu el-menu--popup el-menu--popup-bottom-start" role="menu">
+                <div class="dropdown-box">
+                 <div index="3-0">
+                  <a class="leading-none" href="./pages/mining.html">
+                   <div class="dropdown-item">
+                    Mining
+                   </div>
+                  </a>
+                 </div>
+                 <div index="3-1">
+                  <a class="leading-none" href="./pages/prediction.html">
+                   <div class="dropdown-item">
+                    Prediction
+                   </div>
+                  </a>
+                 </div>
+                </div>
+               </ul>
+              </div>
+             </li>
+            </ul>
+           </li>
+           <li class="cet-header-menu">
+            <a class="text-14 font-w600 text-blue-10 block mt-4" href="./pages/ones.html">
+             ONES
+            </a>
+           </li>
+          </ul>
+         </div>
+         <div class="lang-wrapper flex-default space-x-20 text-12 text-blue-10">
+          <div class="c-refresh">
+           <i class="iconfont icon-refresh text-blue-10 text-18 cursor-pointer hover:text-purple-500">
+           </i>
+          </div>
+          <!-- -->
+          <!-- -->
+          <div class="flex items-center text-blue-10 space-x-20">
+           <div class="cursor-pointer flex items-center hover:text-purple-500 js-connect-wallet" role="button" tabindex="0">
+            <div class="mr-4">
+             <i class="iconfont icon-connectwallet text-18">
+             </i>
+            </div>
+            <div>
+             Connect
+            </div>
+           </div>
+           <div class="cursor-pointer flex items-center hover:text-purple-500">
+            <div class="mr-4">
+             <i class="iconfont icon-createwallet text-18">
+             </i>
+            </div>
+            <a class="leading-none" href="https://www.oneswap.net/wallet/create?redirect=%252Fcet%252Fpump">
+            <div>
+             Create wallet
+            </div>
+            </a>
+           </div>
+          </div>
+          <div class="c-common-lang-rate-select">
+           <ul class="el-menu--horizontal el-menu" role="menubar">
+            <li aria-haspopup="true" class="el-submenu" role="menuitem" style="width: 105px;" tabindex="0">
+             <div class="el-submenu__title" style="border-bottom-color: transparent;">
+              <div class="select-out text-blue-10">
+               <span class="sm:text-12 font-w500 hover:text-purple-500">
+                English/USD
+               </span>
+              </div>
+              <i class="el-submenu__icon-arrow el-icon-arrow-down">
+              </i>
+             </div>
+             <div class="el-menu--horizontal popper-lang-rate" style="display: none;">
+              <ul class="el-menu el-menu--popup el-menu--popup-bottom-start" role="menu">
+               <div class="dropdown-box">
+                <div class="sec-col language-col">
+                 <div class="sec-title">
+                  <i class="iconfont icon-language">
+                  </i>
+                  <span>
+                   Language
+                  </span>
+                 </div>
+                 <div class="options border-r border-gray-600">
+                  <div class="w-full">
+                   <div class="option selected">
+                    <span class="option-text">
+                     English
+                    </span>
+                    <span class="yes">
+                     ✓
+                    </span>
+                   </div>
+                  </div>
+                  <div class="w-full">
+                   <div class="option">
+                    <span class="option-text">
+                     简体中文
+                    </span>
+                    <span class="yes">
+                     ✓
+                    </span>
+                   </div>
+                  </div>
+                  <div class="w-full">
+                   <div class="option">
+                    <span class="option-text">
+                     繁体中文
+                    </span>
+                    <span class="yes">
+                     ✓
+                    </span>
+                   </div>
+                  </div>
+                 </div>
+                </div>
+                <div class="sec-col legal-col">
+                 <div class="sec-title">
+                  <i class="iconfont icon-currency">
+                  </i>
+                  <span>
+                   Currency
+                  </span>
+                 </div>
+                 <div class="options">
+                  <div class="option">
+                   <span class="option-text">
+                    CNY
+                   </span>
+                   <span class="yes">
+                    ✓
+                   </span>
+                  </div>
+                  <div class="option selected">
+                   <span class="option-text">
+                    USD
+                   </span>
+                   <span class="yes">
+                    ✓
+                   </span>
+                  </div>
+                 </div>
+                </div>
+               </div>
+              </ul>
+             </div>
+            </li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </header>
+       <div class="c-common-wallet-connectors-root">
+        <div class="el-dialog__wrapper c-common-wallet-connectors-dialog w-400" style="display: none;">
+         <div aria-label="Select Your Wallet " aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <span class="el-dialog__title">
+            Select Your Wallet
+           </span>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+        <div class="el-dialog__wrapper error-dialog-wrapper w-400" style="display: none;">
+         <div aria-label="dialog" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <div class="flex justify-start items-center">
+            <div class="cursor-pointer">
+             <i class="el-icon-arrow-left text-20 text-gray-600">
+             </i>
+            </div>
+            <div class="ml-12">
+             Back
+            </div>
+           </div>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+       </div>
+       <div class="el-dialog__wrapper c-common-setting-dialog w-400 dialog-bg-white" style="display: none;">
+        <div aria-label="Transaction Settings" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+         <div class="el-dialog__header">
+          <span class="el-dialog__title">
+           Transaction Settings
+          </span>
+          <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+           <i class="el-dialog__close el-icon el-icon-close">
+           </i>
+          </button>
+         </div>
+         <!-- -->
+         <!-- -->
+        </div>
+       </div>
+       <div class="c-header-latest-tx">
+        <div class="el-dialog__wrapper latest-tx-dialog dialog-md" style="display: none;">
+         <div aria-label="Latest Transactions" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <span class="el-dialog__title">
+            Latest Transactions
+           </span>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+        <div class="c-common-double-check-dialog-wrapper">
+         <div class="el-dialog__wrapper w-500 c-common-double-check-dialog" style="display: none;">
+          <div aria-label="Accelerate Transaction" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+           <div class="el-dialog__header">
+            <span class="el-dialog__title">
+             Accelerate Transaction
+            </span>
+            <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+             <i class="el-dialog__close el-icon el-icon-close">
+             </i>
+            </button>
+           </div>
+           <!-- -->
+           <!-- -->
+          </div>
+         </div>
+         <div class="el-dialog__wrapper c-common-multi-approve-dialog" style="display: none;">
+          <div aria-label="Approve Transaction" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+           <div class="el-dialog__header">
+            <span class="el-dialog__title">
+             Approve Transaction
+            </span>
+            <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+             <i class="el-dialog__close el-icon el-icon-close">
+             </i>
+            </button>
+           </div>
+           <!-- -->
+           <!-- -->
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- -->
+      <!-- -->
+      <!-- -->
+     </div>
+     <div class="main mt-60">
+      <section class="el-container p-coin-index w-full min-w-1200 min-h-full xs:min-w-auto is-vertical">
+       <main class="el-main">
+        <div class="banner-wrapper h-460 overflow-hidden">
+         <div class="flex c-center text-white xs:flex-col">
+          <div>
+           <div class="text-40 mb-20 mt-84 font-w600 xs:text-28 xs:mt-44">
+            Choose OneSwap
+           </div>
+           <div class="text-40 font-w600 xs:text-28">
+            Make Trading Under Control
+           </div>
+           <div class="h-120 xs:h-104">
+            <button class="el-button mt-48 text-20 py-10 px-48 xs:font-w600 xs:h-40 xs:mt-32 el-button--primary js-connect-wallet" type="button">
+             <!-- -->
+             <!-- -->
+             <span>
+              Connect
+             </span>
+            </button>
+           </div>
+           <div class="text-20 mt-8 font-w600 xs:text-16">
+              <a href="https://www.oneswap.net/cet/trade/0x8BF2FE9986CCEcd743CfA9bF4eA538F9bfA9F57c">
+            <span class="mr-32 cursor-pointer">
+             Trade Token
+             <img class="inline-block ml-8" src="./images/arrow.svg"/>
+            </span>
+            </a>
+            <a href="https://www.oneswap.net/cet/nfts">
+             <span>
+              Trade NFT
+             </span>
+             <img class="inline-block ml-8" src="./images/arrow.svg"/>
+            </a>
+           </div>
+          </div>
+          <div class="flex mt-72 ml-auto xs:mt-40 xs:flex-col xs:ml-0">
+           <div class="mr-24 relative xs:mr-0">
+            <div class="banner-tip banner-tip1">
+             Trade &amp; Swap
+            </div>
+            <div class="banner-tip banner-tip2">
+             Crypto Assets
+            </div>
+            <div class="banner-tip banner-tip3">
+             Earn &amp; Win
+            </div>
+            <div class="banner-tip banner-tip4">
+             Crypto Assets
+            </div>
+            <img class="banner-img mb-30 xs:w-full xs:mb-24" src="./images/banner1.svg"/>
+            <img class="banner-img xs:w-full" src="./images/banner2.svg"/>
+           </div>
+           <div class="relative xs:mt-24 xs:mb-40">
+            <div class="text-18 font-w500 mt-32 text-center absolute transform translate-x-36 xs:mt-44">
+             Explore the world of NFT
+            </div>
+            <img class="banner-img xs:w-full" src="./images/banner3.svg"/>
+           </div>
+          </div>
+         </div>
+        </div>
+        <!-- -->
+        <div class="pt-120 pb-64 xs:py-40">
+         <div class="c-center">
+          <div>
+           <div>
+            <div class="flex xs:flex-col px-8">
+             <object class="picture xs:w-full" data="./images/illustration.svg" type="image/svg+xml">
+             </object>
+             <div class="ml-auto">
+              <div class="text-28 font-w600 text-gray-700 mt-16 xs:text-24">
+               Easy and convenient to trade any assets without registration.
+              </div>
+              <div class="text-16 text-gray-700 mt-8 xs:mt-12">
+               With Automated Market Making(AMM) Algorithm and Limit Order Book supported, users can start trading by simply connecting their wallets.
+              </div>
+              <button class="el-button text-14 text-purple-900 bg-transparent py-12 px-52 mt-32 font-w500 xs:px-72 hover:bg-purple-900 hover:text-white el-button--default" type="button">
+               <!-- -->
+               <!-- -->
+               <span>
+                Learn More
+               </span>
+              </button>
+             </div>
+            </div>
+            <div class="bg-white rounded-32 mt-64 flex items-center py-52 px-32 xs:flex-wrap xs:rounded-16 xs:px-16 xs:py-16">
+             <div class="flex-1 xs:flex-none xs:w-1/2 xs:mr-20">
+              <div class="text-36 text-gray-700 font-w500 f-num xs:text-20">
+               $219,656.49
+              </div>
+              <div class="font-w500 text-gray-500 text-20 mt-32 xs:mt-8 xs:text-14">
+               Total Liquidity
+               <i aria-describedby="el-tooltip-9033" class="el-tooltip iconfont icon-description hover:text-purple-900 cursor-pointer ml-8 text-20 text-gray-500 xs:text-14" tabindex="0">
+               </i>
+              </div>
+             </div>
+             <div class="flex-1 xs:flex-none">
+              <div class="text-36 text-gray-700 font-w500 f-num xs:text-20">
+               355
+              </div>
+              <div class="font-w500 text-gray-500 text-20 mt-32 xs:mt-8 xs:text-14">
+               Total Trading Pairs
+              </div>
+             </div>
+             <div class="flex-1 xs:mt-32 xs:flex-none xs:w-1/2 xs:mr-20">
+              <div class="flex items-center">
+               <div class="text-36 text-gray-700 font-w500 f-num xs:text-20">
+                $540.15
+               </div>
+               <div class="text-18 ml-12 font-w500 text-green-500">
+                +182.45%
+               </div>
+              </div>
+              <div class="font-w500 text-gray-500 text-20 mt-32 xs:mt-8 xs:text-14">
+               Value
+              </div>
+             </div>
+             <div class="w-200 xs:mt-32 xs:flex-none xs:w-auto">
+              <div class="text-36 text-gray-700 font-w500 f-num xs:text-20">
+               168
+              </div>
+              <div class="font-w500 text-gray-500 text-20 mt-32 xs:mt-8 xs:text-14">
+               Token Supply
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <!-- -->
+        </div>
+        <div class="nft-wrapper text-white">
+         <div class="c-center flex items-center h-full xs:flex-col xs:px-16">
+          <div>
+           <div class="text-28 font-w600 xs:text-24 xs:mt-64">
+            Get extraordinary NFTs
+           </div>
+           <div class="text-16 mt-12 leading-26">
+            OneSwap helps you mint, explore and trade high-quality NFT products
+           </div>
+           <a href="https://www.oneswap.net/cet/nfts">
+            <button class="el-button more-btn el-button--default" type="button">
+             <!-- -->
+             <!-- -->
+             <span>
+              Learn More
+             </span>
+            </button>
+           </a>
+          </div>
+          <div class="illustration-box">
+           <img class="illustration-box-bg" src="./images/bg-light.png"/>
+           <ul class="illustration-box-ul">
+            <li class="illustration-box-item item1">
+             <img class="illustration-box-item-img" src="./images/nft-illustration1.png"/>
+             <div class="mt-20 mb-8 flex space-x-8 items-center xs:mt-12 xs:mb-4">
+              <span class="text-gray-500 text-18 xs:text-12">
+               OneSwap
+              </span>
+              <span class="text-gray-400 text-18 xs:text-12">
+               #1234
+              </span>
+              <i class="iconfont icon-chakanicon text-14 text-gray-400 xs:text-12">
+              </i>
+              <img class="illustration-box-item-certified" src="./images/certified.svg"/>
+             </div>
+             <div class="text-28 text-blue-10 xs:text-18">
+              NFT collectibles
+             </div>
+             <div class="mt-16 flex justify-between items-center xs:mt-12">
+              <span class="text-18 text-purple-900 xs:text-12">
+               View details
+              </span>
+              <span class="illustration-box-item-dot">
+              </span>
+             </div>
+            </li>
+            <li class="illustration-box-item item2">
+             <img class="illustration-box-item-img" src="./images/nft-illustration2.png"/>
+             <div class="h-120 mt-1 pt-4 flex items-end justify-end xs:h-80 xs:mt-0 xs:pt-0">
+              <span class="illustration-box-item-dot">
+              </span>
+             </div>
+            </li>
+            <li class="illustration-box-item item3">
+             <img class="illustration-box-item-img" src="./images/nft-illustration3.png"/>
+             <div class="h-120 mt-1 pt-4 flex items-end justify-end xs:h-80 xs:mt-0 xs:pt-0">
+              <span class="illustration-box-item-dot">
+              </span>
+             </div>
+            </li>
+           </ul>
+          </div>
+         </div>
+        </div>
+        <div class="c-center section-two p-40 flex items-center xs:flex-col xs:px-24 xs:py-32">
+         <div class="box">
+          <img class="w-full" src="./images/prediction-illustration1.png"/>
+          <div class="text-24 text-gray-700 font-w600 mt-24 mb-8">
+           Prediction
+          </div>
+          <div class="text-16 text-gray-500 mb-16">
+           Current Fund Pool
+          </div>
+          <div class="text-22 font-w500">
+           1,139,693.14 CET
+          </div>
+          <a href="https://www.oneswap.net/cet/prediction">
+           <button class="el-button h-30 px-52 mt-20 el-button--primary" type="button">
+            <!-- -->
+            <!-- -->
+            <span>
+             play
+            </span>
+           </button>
+          </a>
+         </div>
+         <div class="box mr-116 xs:mr-0 xs:mt-20">
+          <img class="w-full" src="./images/prediction-illustration2.png"/>
+          <div class="text-24 text-gray-700 font-w600 mt-24 mb-36">
+           Super Lottery
+          </div>
+          <div class="text-20 text-gray-700 font-w500 mb-60">
+           Coming Soon!
+          </div>
+         </div>
+         <div class="flex-grow xs:ml-0">
+          <div class="text-28 font-w600 text-gray-700 xs:text-24 xs:mt-60">
+           Win millions of CET with a small investment!
+          </div>
+          <div class="text-16 mt-8 leading-20 xs:mt-12">
+           OneSwap helps you earn more easily
+          </div>
+          <a href="https://www.oneswap.net/cet/prediction">
+           <button class="el-button h-40 px-52 mt-32 el-button--default" type="button">
+            <!-- -->
+            <!-- -->
+            <span>
+             Learn More
+            </span>
+           </button>
+          </a>
+         </div>
+        </div>
+        <!-- -->
+        <div class="bg-white py-80 xs:py-40 xs:px-12">
+         <div class="c-center flex justify-between xs:flex-col">
+          <div>
+           <div class="font-w600 text-24 text-gray-700 mb-40 xs:mb-24">
+            Contract Audit Institutions
+           </div>
+           <div class="flex xs:flex-col">
+            <a class="audits-item xs:w-full bg-blue-30 mr-16 rounded-15 flex items-center justify-center" href="https://github.com/oneswap/contract_audit_report/blob/master/SlowMist-Smart%20Contract%20Security%20Audit%20-%20OneSwap.pdf" rel="noopener noreferrer" target="_blank">
+             <img src="./images/audit_cp1.png" style="height: 35px;"/>
+            </a>
+            <a class="audits-item xs:w-full bg-blue-30 mr-16 rounded-15 flex items-center justify-center xs:mt-16" href="https://github.com/oneswap/contract_audit_report/blob/master/PeckShield-Audit-Report-OneSwap-v1.0.pdf" rel="noopener noreferrer" target="_blank">
+             <img src="./images/audit_cp2.png" style="height: 35px;"/>
+            </a>
+            <a class="audits-item xs:w-full bg-blue-30 mr-16 rounded-15 flex items-center justify-center xs:mt-16" href="https://github.com/oneswap/contract_audit_report/blob/master/BEOSIN-Smart%20contract%20security%20audit%20report-OneSwap.pdf" rel="noopener noreferrer" target="_blank">
+             <img src="./images/audit_cp3.png" style="height: 35px;"/>
+            </a>
+           </div>
+          </div>
+          <div class="flex flex-col xs:mt-40">
+           <div class="font-w600 text-24 text-gray-700 mb-40 xs:mb-24">
+            Strategic Investment
+           </div>
+           <a class="audits-item xs:w-full bg-blue-30 rounded-15 flex items-center justify-center" href="https://www.coinex.com/" rel="noopener noreferrer" target="_blank">
+            <img src="./images/coinex_logo.png" style="height: 30px;"/>
+           </a>
+          </div>
+          <div class="flex flex-col xs:mt-40">
+           <div class="font-w600 text-24 text-gray-700 mb-40 xs:mb-24">
+            Wallet
+           </div>
+           <a class="audits-item xs:w-full bg-blue-30 rounded-15 flex items-center justify-center" href="https://wallet.coinex.com?lang=en_US" rel="noopener noreferrer" target="_blank">
+            <img src="./images/coinex_wallet_logo.svg" style="height: 26px;"/>
+           </a>
+          </div>
+         </div>
+         <div class="c-center pt-80 xs:pt-40">
+          <div class="flex flex-col">
+           <div class="text-24 font-w600 text-gray-700">
+            Partners
+           </div>
+           <div class="pt-68 pb-28 xs:pt-52">
+            <div class="text-12 overflow-hidden w-full vss-wrap">
+             <!-- -->
+             <!-- -->
+             <div style="transform: translate(-398px, 0px); transition: ease-in; overflow: hidden; width: 897px;">
+              <div style="float: left; overflow: hidden;">
+               <ul class="flex">
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/CMC.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/CoinGecko.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/defipulse.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/DappReview.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/DappRadar.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Debank.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/dapp.com.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Bitkeep.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/TokenPocket.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Imtoken.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/MathWallet.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/dappbirds.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/OKLINK.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/SOSOB.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Tokeninsight.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/ht.png"/>
+                </li>
+               </ul>
+              </div>
+              <div style="float: left; overflow: hidden;">
+               <ul class="flex">
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/CMC.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/CoinGecko.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/defipulse.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/DappReview.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/DappRadar.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Debank.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/dapp.com.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Bitkeep.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/TokenPocket.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Imtoken.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/MathWallet.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/dappbirds.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/OKLINK.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/SOSOB.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/Tokeninsight.png"/>
+                </li>
+                <li class="h-72 xs:h-60 third-logo">
+                 <img class="h-full" src="./images/ht.png"/>
+                </li>
+               </ul>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <!-- -->
+       </main>
+       <div class="c-common-wallet-connectors-root">
+        <div class="el-dialog__wrapper c-common-wallet-connectors-dialog w-400" style="display: none;">
+         <div aria-label="Select Your Wallet " aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <span class="el-dialog__title">
+            Select Your Wallet
+           </span>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+        <div class="el-dialog__wrapper error-dialog-wrapper w-400" style="display: none;">
+         <div aria-label="dialog" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <div class="flex justify-start items-center">
+            <div class="cursor-pointer">
+             <i class="el-icon-arrow-left text-20 text-gray-600">
+             </i>
+            </div>
+            <div class="ml-12">
+             Back
+            </div>
+           </div>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+       </div>
+      </section>
+     </div>
+     <footer class="c-common-footer xs:pb-48">
+      <div class="footer-content fit-content content xs:w-full">
+       <div class="flex justify-center sm:justify-between items-center flex-col sm:flex-row">
+        <div class="left-col beta-logo">
+         <img height="32" src="./images/logo-text-white.svg" width="132"/>
+        </div>
+        
+        <div class="right-col mt-28 sm:mt-4 flex-wrap justify-center">
+          <a class="text-12 item-a" href="https://metamask.io/">
+         <div class="btn-addmetamask xs:hidden">
+          <img class="img-meta" src="./images/metamask.svg"/>
+          <span class="text-blue-10 ml-4 text-12">
+           Add CET(Mainnet) Network
+          </span>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://www.oneswap.net/cet/ones?tab=repurchase">
+           ONES
+          </a>
+         </div>
+            </a>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://www.oneswap.net/wallet/security">
+           OneSwap Wallet
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://support.oneswap.net/hc/en-us" rel="noopener noreferrer" target="_blank">
+           Help Center
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://www.oneswap.net/cet/fees">
+           Fee
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://www.oneswap.net/service">
+           Terms of Service
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://github.com/oneswap/oneswap_contract_ethereum" rel="noopener noreferrer" target="_blank">
+           Github
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://github.com/oneswap/oneswap_open_api/blob/master/api-en.md" rel="noopener noreferrer" target="_blank">
+           API
+          </a>
+         </div>
+         <div class="item-right text-14">
+          <a class="text-12 item-a" href="https://www.oneswap.net/whitepaper/OneSwap_WhitePaper_v1.0_en.pdf" rel="noopener noreferrer" target="_blank">
+           Whitepaper
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="footer-out content xs:w-full">
+       <div class="flex justify-between items-center pt-28 pb-40 sm:pt-8 sm:pb-8 footer-bottom flex-col sm:flex-row fit-content">
+        <div>
+         <span class="text-gray-400 text-12">
+          CET Price: $0.0109
+         </span>
+         <span class="text-gray-400 ml-20 text-12">
+          Gas Price: 500 GWEI
+         </span>
+         <i aria-describedby="el-tooltip-4378" class="el-tooltip el-icon-question text-12 text-gray-400" tabindex="0">
+         </i>
+        </div>
+        <div class="flex justify-between items-center flex-col sm:flex-row">
+         <div class="flex mt-28 mb-8 sm:mt-0 sm:mb-0">
+          <a href="./pages/mailto:support@oneswap.net.html" rel="noopener noreferrer" target="_self">
+           <i class="media-logo iconfont icon-email">
+           </i>
+          </a>
+          <a href="https://www.facebook.com/OneSwapOfficial" rel="noopener noreferrer" target="_blank">
+           <i class="media-logo iconfont icon-facebook">
+           </i>
+          </a>
+          <a href="https://t.me/OneSwap" rel="noopener noreferrer" target="_blank">
+           <i class="media-logo iconfont icon-telegram">
+           </i>
+          </a>
+          <a href="https://twitter.com/OneSwap" rel="noopener noreferrer" target="_blank">
+           <i class="media-logo iconfont icon-twitter">
+           </i>
+          </a>
+          <a href="https://medium.com/@OneSwap" rel="noopener noreferrer" target="_blank">
+           <i class="media-logo iconfont icon-medium">
+           </i>
+          </a>
+         </div>
+         <p class="text-12 text-gray-400 font-w400">
+          © 2026 OneSwap.net. All rights reserved.
+         </p>
+        </div>
+       </div>
+      </div>
+      <div class="el-dialog__wrapper c-act-onet-airdrop-dialog w-500" style="display: none;">
+       <div aria-label="dialog" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+        <div class="el-dialog__header">
+         <span class="el-dialog__title">
+         </span>
+         <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+          <i class="el-dialog__close el-icon el-icon-close">
+          </i>
+         </button>
+        </div>
+        <!-- -->
+        <!-- -->
+       </div>
+      </div>
+     </footer>
+     <div class="z-10">
+      <div class="el-dialog__wrapper dialog-sm w-500" style="display: none;">
+       <div aria-label="Wallet ID" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+        <div class="el-dialog__header">
+         <span class="el-dialog__title">
+          Wallet ID
+         </span>
+         <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+          <i class="el-dialog__close el-icon el-icon-close">
+          </i>
+         </button>
+        </div>
+        <!-- -->
+        <!-- -->
+       </div>
+      </div>
+      <!-- -->
+      <div class="el-dialog__wrapper c-common-setting-dialog w-400 dialog-bg-white" style="display: none;">
+       <div aria-label="Transaction Settings" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+        <div class="el-dialog__header">
+         <span class="el-dialog__title">
+          Transaction Settings
+         </span>
+         <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+          <i class="el-dialog__close el-icon el-icon-close">
+          </i>
+         </button>
+        </div>
+        <!-- -->
+        <!-- -->
+       </div>
+      </div>
+      <div class="c-header-latest-tx">
+       <div class="el-dialog__wrapper latest-tx-dialog dialog-md" style="display: none;">
+        <div aria-label="Latest Transactions" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+         <div class="el-dialog__header">
+          <span class="el-dialog__title">
+           Latest Transactions
+          </span>
+          <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+           <i class="el-dialog__close el-icon el-icon-close">
+           </i>
+          </button>
+         </div>
+         <!-- -->
+         <!-- -->
+        </div>
+       </div>
+       <div class="c-common-double-check-dialog-wrapper">
+        <div class="el-dialog__wrapper w-500 c-common-double-check-dialog" style="display: none;">
+         <div aria-label="Accelerate Transaction" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <span class="el-dialog__title">
+            Accelerate Transaction
+           </span>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+        <div class="el-dialog__wrapper c-common-multi-approve-dialog" style="display: none;">
+         <div aria-label="Approve Transaction" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+          <div class="el-dialog__header">
+           <span class="el-dialog__title">
+            Approve Transaction
+           </span>
+           <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+            <i class="el-dialog__close el-icon el-icon-close">
+            </i>
+           </button>
+          </div>
+          <!-- -->
+          <!-- -->
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="c-header-latest-tx">
+       <div class="el-dialog__wrapper nft-latest-tx-dialog dialog-md" style="display: none;">
+        <div aria-label="Latest Transactions" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh; width: 600px;">
+         <div class="el-dialog__header">
+          <span class="el-dialog__title">
+           Latest Transactions
+          </span>
+          <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+           <i class="el-dialog__close el-icon el-icon-close">
+           </i>
+          </button>
+         </div>
+         <!-- -->
+         <!-- -->
+        </div>
+       </div>
+      </div>
+      <div class="c-header-latest-tx">
+       <div class="el-dialog__wrapper pump-latest-tx-dialog dialog-md" style="display: none;">
+        <div aria-label="Latest Transactions" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh; width: 600px;">
+         <div class="el-dialog__header">
+          <span class="el-dialog__title">
+           Latest Transactions
+          </span>
+          <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+           <i class="el-dialog__close el-icon el-icon-close">
+           </i>
+          </button>
+         </div>
+         <!-- -->
+         <!-- -->
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="el-dialog__wrapper c-metask-warning w-400 dialog-bg-white" style="display: none;">
+      <div aria-label="dialog" aria-modal="true" class="el-dialog" role="dialog" style="margin-top: 15vh;">
+       <div class="el-dialog__header">
+        <span class="el-dialog__title">
+        </span>
+        <button aria-label="Close" class="el-dialog__headerbtn" type="button">
+         <i class="el-dialog__close el-icon el-icon-close">
+         </i>
+        </button>
+       </div>
+       <!-- -->
+       <!-- -->
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+   window.__NUXT__={config:{_app:{basePath:"/",assetsPath:"/_nuxt/",cdnURL:null}}}
+  </script>
+  <script src="./scripts/f323572.js">
+  </script>
+  <script src="./scripts/f748a38.js">
+  </script>
+  <script src="./scripts/40ff0ce.js">
+  </script>
+  <script src="./scripts/ba70ac2.js">
+  </script>
+  <script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"a40c937da6d846e79b9b3c331478388e","r":1}' integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" src="./scripts/v4513226cdae34746b4dedf0b4dfa099e1781791509496" type="module">
+  </script>
+  <script>
+   (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a24522901c425a40',t:'MTc4NTU5MDM3MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();
+  </script>
+  <iframe height="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" width="1">
+  </iframe>
+  <link href="./styles/5486aa7.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/108b62e.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/36221c6.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/6aca7bd.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/a6e68e8.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/0850e4f.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/b2b63c6.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/f2dc554.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/cdbb9a1.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/623e931.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/044cc3d.css" rel="stylesheet" type="text/css"/>
+  <link href="./styles/a425d43.css" rel="stylesheet" type="text/css"/>
+   <script src="script.js"> </script>
+ 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menus = Array.from(document.querySelectorAll(".cet-header-menu .el-submenu"));
+    const langMenu = document.querySelector(".c-common-lang-rate-select .el-submenu");
+
+    function closeMenus(except = null) {
+        menus.forEach(function (menu) {
+            if (menu === except) return;
+
+            const dropdown = menu.querySelector(":scope > .popper-cet-menu");
+            if (dropdown) {
+                dropdown.style.display = "none";
+                menu.classList.remove("is-opened");
+            }
+        });
+
+        if (langMenu && langMenu !== except) {
+            const langDropdown = langMenu.querySelector(":scope > .popper-lang-rate");
+            if (langDropdown) {
+                langDropdown.style.display = "none";
+                langMenu.classList.remove("is-opened");
+            }
+        }
+    }
+
+    function setCurrentItem(menu) {
+        const dropdown = menu.querySelector(":scope > .popper-cet-menu");
+        if (!dropdown) return;
+
+        const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+
+        dropdown.querySelectorAll(".dropdown-item").forEach(function (item) {
+            item.classList.remove("is-current");
+        });
+
+        dropdown.querySelectorAll("a[href]").forEach(function (link) {
+            const href = link.getAttribute("href");
+            if (!href || href === "#") return;
+
+            try {
+                const url = new URL(href, window.location.href);
+                const linkPath = url.pathname.replace(/\/+$/, "") || "/";
+
+                if (linkPath === currentPath) {
+                    const item = link.querySelector(".dropdown-item");
+                    if (item) item.classList.add("is-current");
+                }
+            } catch (e) {}
+        });
+    }
+
+    menus.forEach(function (menu) {
+        const title = menu.querySelector(":scope > .el-submenu__title");
+        const dropdown = menu.querySelector(":scope > .popper-cet-menu");
+
+        if (!title || !dropdown) return;
+
+        setCurrentItem(menu);
+
+        title.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const isOpen = dropdown.style.display === "block";
+
+            closeMenus(menu);
+
+            if (isOpen) {
+                dropdown.style.display = "none";
+                menu.classList.remove("is-opened");
+            } else {
+                setCurrentItem(menu);
+                dropdown.style.display = "block";
+                menu.classList.add("is-opened");
+            }
+        });
+
+        dropdown.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+    });
+
+    if (langMenu) {
+        const langTitle = langMenu.querySelector(":scope > .el-submenu__title");
+        const langDropdown = langMenu.querySelector(":scope > .popper-lang-rate");
+
+        if (langTitle && langDropdown) {
+            langTitle.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const isOpen = langDropdown.style.display === "block";
+                closeMenus(langMenu);
+
+                langDropdown.style.display = isOpen ? "none" : "block";
+                langMenu.classList.toggle("is-opened", !isOpen);
+            });
+
+            langDropdown.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+        }
+    }
+
+    document.addEventListener("click", function () {
+        closeMenus();
+    });
+});
+</script>
+
+
+<!-- OneSwap-style wallet selection modal -->
+<div id="oneswapWalletModal" class="oneswap-wallet-modal" aria-hidden="true">
+  <div class="oneswap-wallet-backdrop"></div>
+
+  <div class="oneswap-wallet-dialog"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="oneswapWalletTitle">
+
+    <button class="oneswap-wallet-close"
+            type="button"
+            aria-label="Close wallet selector">
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <h2 id="oneswapWalletTitle">Select Your Wallet</h2>
+
+    <div class="oneswap-wallet-list">
+
+      <button class="oneswap-wallet-option" type="button">
+        <span class="oneswap-wallet-name">OneSwap Wallet</span>
+        <span class="oneswap-wallet-icon oneswap-icon" aria-hidden="true">
+          <span></span>
+        </span>
+      </button>
+
+      <button class="oneswap-wallet-option" type="button">
+        <span class="oneswap-wallet-name">MetaMask</span>
+        <span class="oneswap-wallet-icon metamask-icon" aria-hidden="true">
+          <span class="mm-face"></span>
+          <span class="mm-ear mm-ear-left"></span>
+          <span class="mm-ear mm-ear-right"></span>
+        </span>
+      </button>
+
+      <button class="oneswap-wallet-option" type="button">
+        <span class="oneswap-wallet-name">WalletConnect</span>
+        <span class="oneswap-wallet-icon walletconnect-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 28" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.2 13.5c8.2-8 21.4-8 29.6 0l2.2 2.1-3.3 3.2-2.1-2c-6.3-6.1-16.5-6.1-22.8 0l-2.1 2-3.3-3.2 1.8-2.1Z" fill="currentColor"/>
+            <path d="M13.2 19.4c4.8-4.7 12.8-4.7 17.6 0l-3.3 3.2c-3-2.9-8-2.9-11 0l-3.3-3.2Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+<script id="oneswap-wallet-modal-script">
+document.addEventListener("DOMContentLoaded", function () {
+  const modal = document.getElementById("oneswapWalletModal");
+  if (!modal) return;
+
+  const dialog = modal.querySelector(".oneswap-wallet-dialog");
+  const closeButton = modal.querySelector(".oneswap-wallet-close");
+  const backdrop = modal.querySelector(".oneswap-wallet-backdrop");
+  const connectButtons = document.querySelectorAll(".js-connect-wallet");
+
+  function openWalletModal(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("oneswap-wallet-open");
+
+    requestAnimationFrame(function () {
+      closeButton.focus();
+    });
+  }
+
+  function closeWalletModal() {
+    modal.classList.remove("is-visible");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("oneswap-wallet-open");
+  }
+
+  connectButtons.forEach(function (button) {
+    button.addEventListener("click", openWalletModal);
+
+    button.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        openWalletModal(event);
+      }
+    });
+  });
+
+  closeButton.addEventListener("click", closeWalletModal);
+  backdrop.addEventListener("click", closeWalletModal);
+
+  dialog.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal.classList.contains("is-visible")) {
+      closeWalletModal();
+    }
+  });
+});
+</script>
+
+</body>
+
+</html>
