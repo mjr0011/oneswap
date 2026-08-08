@@ -1,0 +1,57 @@
+<svg width="262" height="364" viewBox="0 0 262 364" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0)">
+<rect width="262" height="364" fill="white" fill-opacity="0.36"/>
+<g filter="url(#filter0_f)">
+<ellipse cx="307.5" cy="99" rx="129.5" ry="132" fill="#7046E0" fill-opacity="0.1"/>
+</g>
+<g filter="url(#filter1_f)">
+<ellipse cx="26.0003" cy="263.5" rx="138" ry="117.5" transform="rotate(35.6625 26.0003 263.5)" fill="#FEECEC" fill-opacity="0.3"/>
+</g>
+<g filter="url(#filter2_f)">
+<ellipse cx="234.624" cy="-5.08" rx="138" ry="117.5" transform="rotate(35.6625 234.624 -5.08)" fill="#FEECEC" fill-opacity="0.5"/>
+</g>
+<circle cx="264" cy="-46" r="93.5" stroke="white" stroke-opacity="0.3"/>
+<circle cx="354.5" cy="58.5" r="116" stroke="white" stroke-opacity="0.3"/>
+<path d="M231.526 273.149C231.92 282.357 228.335 303.714 210.845 315.477C188.983 330.18 141.714 332.854 117.34 295.872C92.9672 258.891 114.682 217.156 148.952 212.404" stroke="#0D0C1A" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M188.71 272.567C177.216 286.975 158.103 280.979 139.923 266.317C116.569 258.135 111.379 233.879 122.873 219.472C134.367 205.064 158.423 205.27 176.603 219.932C194.784 234.594 200.204 258.16 188.71 272.567Z" fill="#ED5577"/>
+<path d="M200.003 211.664C178.909 195.538 160.446 204.769 154.077 215.442C149.323 223.408 152.056 243.73 142.754 248.173C128.6 254.933 119.192 264.753 122.328 275.028C125.463 285.303 132.874 299.574 170.215 304.284C207.556 308.993 229.362 292.439 231.358 275.028C233.353 257.617 221.096 227.791 200.003 211.664Z" fill="#7046E0"/>
+<ellipse cx="106.827" cy="268.333" rx="5.52" ry="5.55" stroke="#FADE85" stroke-width="6"/>
+<rect width="6.91877" height="6.94977" transform="matrix(0.954775 -0.297329 0.294403 0.955681 221.213 298.259)" fill="#ED5577"/>
+<ellipse cx="227.177" cy="223.001" rx="2.95434" ry="2.9704" fill="#0D0C1A"/>
+<path d="M173.274 278.992L238.891 268.096L247.138 297.981L166.461 294.868L173.274 278.992Z" fill="url(#paint0_linear)"/>
+<g clip-path="url(#clip1)">
+<path d="M126.123 257.733L127.547 247.436L140.287 234.477L138.863 244.771L126.123 257.733Z" fill="#0D0C1A" stroke="#0D0C1A" stroke-linejoin="round"/>
+<path d="M138.863 244.771L140.287 234.477L167.781 259.848L166.357 270.142L138.863 244.771Z" fill="#FADE85" stroke="#0D0C1A" stroke-linejoin="round"/>
+<path d="M227.716 212.217L240.76 225.172L166.651 295.135L126.123 257.733L138.863 244.771L166.357 270.142L227.716 212.217Z" fill="#6CE6E0" stroke="#0D0C1A" stroke-linejoin="round"/>
+<path d="M227.716 212.217L229.14 201.923L242.188 214.878L240.76 225.172L227.716 212.217Z" fill="#FADE85" stroke="#0D0C1A" stroke-linejoin="round"/>
+<path d="M166.357 270.142L167.781 259.848L229.14 201.923L227.716 212.217L166.357 270.142Z" fill="#0D0C1A" stroke="#0D0C1A" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f" x="78" y="-133" width="459" height="464" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur"/>
+</filter>
+<filter id="filter1_f" x="-254.624" y="-12.4199" width="561.248" height="551.84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur"/>
+</filter>
+<filter id="filter2_f" x="-46" y="-281" width="561.248" height="551.84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur"/>
+</filter>
+<linearGradient id="paint0_linear" x1="166.82" y1="288.953" x2="215.672" y2="281.56" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0D0C1A"/>
+<stop offset="1" stop-color="#0D0C1A" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0">
+<rect width="262" height="364" fill="white"/>
+</clipPath>
+<clipPath id="clip1">
+<rect width="116.062" height="93.2115" fill="white" transform="translate(126.123 201.923)"/>
+</clipPath>
+</defs>
+</svg>
